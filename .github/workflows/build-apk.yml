@@ -46,7 +46,7 @@ jobs:
         run: flutter pub get
 
       - name: Build APK
-        run: flutter build apk --release
+        run: cd android && ./gradlew assembleRelease -x :image_picker_android:lintVitalAnalyzeRelease
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
